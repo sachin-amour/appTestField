@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amour App Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-attachment: fixed;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation span {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: saturate(180%) blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.95) 0%, rgba(118, 75, 162, 0.95) 100%);
+            color: white;
+            border-radius: 30px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 26px;
+            font-weight: 300;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.6s;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* App Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .app-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .app-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .app-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .app-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .app-header {
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-header::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s;
+        }
+
+        .app-card:hover .app-icon {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .app-body {
+            padding: 35px;
+        }
+
+        .app-name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .app-version {
+            color: #667eea;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 12px;
+        }
+
+        .app-description {
+            color: #6e6e73;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 17px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .download-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .download-btn i {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* About Us Page */
+        .about-section {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #667eea, #764ba2) border-box;
+            margin: 0 auto 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 56px;
+            font-weight: bold;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-size: 38px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .tagline {
+            font-size: 19px;
+            font-style: italic;
+            color: #6e6e73;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin: 50px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .intro-box h3 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 18px;
+        }
+
+        .section-header {
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 50px 0 25px 0;
+        }
+
+        .section-text {
+            font-size: 17px;
+            line-height: 1.9;
+            color: #1d1d1f;
+            margin-bottom: 25px;
+        }
+
+        /* Contact Page */
+        .contact-intro {
+            text-align: center;
+            font-size: 21px;
+            color: white;
+            font-weight: 500;
+            margin-bottom: 60px;
+            line-height: 1.7;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .contact-card h3 {
+            font-size: 26px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            color: #667eea;
+            font-size: 26px;
+            margin-right: 18px;
+            margin-top: 3px;
+        }
+
+        .contact-details h4 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .contact-details p {
+            color: #6e6e73;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+        }
+
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-size: 26px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .linkedin { background: linear-gradient(135deg, #0077B5, #00a0dc); }
+        .facebook { background: linear-gradient(135deg, #3b5998, #4c70ba); }
+        .whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: 80px;
+            color: #6e6e73;
+            box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: #1d1d1f;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 12px 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-section {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <span style="width: 80px; height: 80px; left: 10%; animation-delay: 0s;"></span>
+        <span style="width: 60px; height: 60px; left: 20%; animation-delay: 2s;"></span>
+        <span style="width: 100px; height: 100px; left: 35%; animation-delay: 4s;"></span>
+        <span style="width: 70px; height: 70px; left: 50%; animation-delay: 1s;"></span>
+        <span style="width: 90px; height: 90px; left: 65%; animation-delay: 3s;"></span>
+        <span style="width: 75px; height: 75px; left: 80%; animation-delay: 5s;"></span>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AMOUR</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showPage('store'); closeMenu();">Store</a></li>
+                <li><a href="#" onclick="showPage('about'); closeMenu();">About Us</a></li>
+                <li><a href="#" onclick="showPage('contact'); closeMenu();">Contact</a></li>
+                <li><a href="#" onclick="showPage('settings'); closeMenu();">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="storePage" class="page active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Discover Amazing Apps</h1>
+                    <p>Download and test innovative applications</p>
+                </div>
+            </div>
+
+            <div class="apps-grid" id="appsGrid"></div>
+        </div>
+
+        <div id="developerPage" class="page">
+            <div class="about-section" style="max-width: 600px; text-align: center; padding-top: 50px;">
+                <h1 style="font-size: 48px; margin-bottom: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Developer Access</h1>
+                <p class="section-text" style="color: #ff3b30;">
+                    App management features (Upload/Delete apps and Update Logo) can now be done directly via the web interface!
+                </p>
+                <p class="section-text">
+                    To manage apps, use the settings page. App icons and profile images now support **direct image URLs** using the `img src` tag for better quality and flexibility.
+                </p>
+                <i class="fas fa-code" style="font-size: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-top: 30px;"></i>
+            </div>
+        </div>
+
+        <div id="aboutPage" class="page">
+            <div class="about-section">
+                <div class="profile-section">
+                    <div class="profile-img" id="profileImage"></div>
+                    <div class="profile-name">AMOUR</div>
+                    <p class="tagline">"Crafting Digital Experiences with Passion and Precision"</p>
+                </div>
+
+                <div class="intro-box">
+                    <h3>Hello! I'm Sachin Sharma</h3>
+                    <p class="section-text">A passionate Flutter Developer dedicated to building beautiful, functional, and user-friendly mobile applications that make a difference.</p>
+                </div>
+
+                <h2 class="section-header">Who Am I?</h2>
+                <p class="section-text">I'm a Flutter developer who believes in the power of clean code and elegant design. My journey in mobile development is driven by curiosity, creativity, and a constant desire to learn and innovate.</p>
+
+                <h2 class="section-header">What I Do</h2>
+                <p class="section-text">I specialize in creating cross-platform mobile applications using Flutter and Dart. From concept to deployment, I bring ideas to life with attention to detail and a focus on user experience. Whether it's a sleek UI, smooth animations, or robust functionality, I ensure every project meets the highest standards.</p>
+
+                <h2 class="section-header">My Philosophy</h2>
+                <p class="section-text">Every line of code tells a story. Every app should not just work—it should inspire. I believe in building applications that users love, with performance that impresses and design that captivates.</p>
+
+                <h2 class="section-header">Let's Connect</h2>
+                <p class="section-text">This platform is where I share my applications, experiences, and insights on Flutter development, mobile technology, and the ever-evolving world of software engineering. Join me on this journey as we explore, learn, and grow together.</p>
+            </div>
+        </div>
+
+        <div id="contactPage" class="page">
+            <h1 style="text-align: center; font-size: 52px; margin-bottom: 20px; color: white; text-shadow: 0 4px 20px rgba(0,0,0,0.3);">Get In Touch</h1>
+            <p class="contact-intro">We're always open to new connections! Reach out for collaborations, support, or just a friendly chat.</p>
+
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Quick Contact</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>sachinsharma62091@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+91 7667834733</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-location-dot"></i>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Jamshedpur, Jharkhand, India</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Let's Connect</h3>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/sachin-sharma-amour" target="_blank" class="social-icon linkedin" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.facebook.com/share/1FyCVRHYwf/" target="_blank" class="social-icon facebook" title="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/917667834733" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                    <p style="margin-top: 25px; color: #6e6e73; line-height: 1.7;">Follow me and reach out instantly on my social media profiles.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="settingsPage" class="page">
+            <div class="about-section">
+                <h1 style="text-align: center; font-size: 48px; margin-bottom: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Settings</h1>
+
+                <div class="contact-card" style="margin-bottom: 30px;">
+                    <h3><i class="fas fa-image"></i> Update Profile Logo</h3>
+                    <p style="color: #6e6e73; margin-bottom: 20px;">Set your profile image using a direct image URL.</p>
+                    <input type="text" id="logoUrlInput" placeholder="Enter image URL (e.g., https://example.com/image.jpg)" style="width: 100%; padding: 12px; border: 2px solid #d2d2d7; border-radius: 10px; font-size: 16px; margin-bottom: 15px;">
+                    <button class="btn-primary" onclick="updateLogo()"><i class="fas fa-upload"></i> Update Logo</button>
+                </div>
+
+                <div class="contact-card" style="margin-bottom: 30px;">
+                    <h3><i class="fas fa-mobile-alt"></i> Manage Apps</h3>
+                    <p style="color: #6e6e73; margin-bottom: 20px;">Add or remove apps from your store.</p>
+                    
+                    <div style="margin-bottom: 25px; padding: 20px; background: rgba(102, 126, 234, 0.1); border-radius: 12px;">
+                        <h4 style="margin-bottom: 15px; color: #667eea;">Add New App</h4>
+                        <input type="text" id="appName" placeholder="App Name" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid #d2d2d7; border-radius: 8px;">
+                        <input type="text" id="appVersion" placeholder="Version (e.g., 1.0.0)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid #d2d2d7; border-radius: 8px;">
+                        <textarea id="appDescription" placeholder="App Description" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid #d2d2d7; border-radius: 8px; min-height: 80px; resize: vertical;"></textarea>
+                        <input type="text" id="appIcon" placeholder="Icon URL (e.g., https://example.com/icon.png)" style="width: 100%; padding: 10px; margin-bottom: 10px; border: 2px solid #d2d2d7; border-radius: 8px;">
+                        <input type="text" id="appDriveId" placeholder="Google Drive Download Link" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 2px solid #d2d2d7; border-radius: 8px;">
+                        <button class="btn-primary" onclick="addApp()" style="width: 100%;"><i class="fas fa-plus"></i> Add App</button>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px; color: #667eea;">Current Apps</h4>
+                        <div id="appsList"></div>
+                    </div>
+                </div>
+
+                <div class="contact-card" style="margin-bottom: 30px;">
+                    <h3><i class="fas fa-palette"></i> Appearance</h3>
+                    <p style="color: #6e6e73; margin-bottom: 20px;">Customize your viewing experience.</p>
+
+                    <div class="form-group">
+                        <label>Theme</label>
+                        <select id="themeSelect" style="padding: 12px; border: 2px solid #d2d2d7; border-radius: 10px; font-size: 16px; width: 100%; cursor: pointer;">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode (Coming Soon)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="contact-card">
+                    <h3><i class="fas fa-info-circle"></i> About</h3>
+                    <p style="color: #6e6e73; margin-bottom: 10px;"><strong>Version:</strong> 2.0.0</p>
+                    <p style="color: #6e6e73; margin-bottom: 10px;"><strong>Platform:</strong> Web-based App Store</p>
+                    <p style="color: #6e6e73; margin-bottom: 10px;"><strong>Developer:</strong> Sachin Sharma (Amour)</p>
+                    <p style="color: #6e6e73; margin-bottom: 20px;"><strong>Storage:</strong> Browser Memory</p>
+                    <button class="btn-primary" onclick="showPage('about')">Learn More About Us</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Amour. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- STATIC CONFIGURATION (EDIT HERE) ---
+        // TO ADD/EDIT APPS: Modify this array directly
+        let apps = [
+            {
+                name: "BMI+",
+                version: "1.0.0",
+                description: "Track your fitness with our comprehensive BMI calculator app.",
+                icon: "https://image2url.com/images/1761011516836-5c0675dc-e9ef-4823-ae96-b8ccaa4becc0.png", // Replace with actual image URL
+                driveId: "https://drive.google.com/file/d/15Uht_bM4-QRyOOy_B0ZMhuvdzIdkN3pw/view?usp=drive_link",
+            },
+            // Add more apps here by copying the format above:
+            // {
+            //     name: "Your App Name",
+            //     version: "1.0.0",
+            //     description: "Your app description here.",
+            //     icon: "https://your-image-url.com/icon.png",
+            //     driveId: "https://drive.google.com/file/d/YOUR_FILE_ID/view?usp=drive_link",
+            // }
+        ];
+
+        // TO CHANGE LOGO: Replace this URL with your logo image URL
+        let STORE_LOGO_URL = 'https://image2url.com/images/1761011648658-7a9d7228-87e7-4048-b103-eac521feedfe.png'; // Replace with actual logo URL
+
+        // --- CORE FUNCTIONS ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName + 'Page').classList.add('active');
+            
+            if (pageName === 'settings') {
+                renderAppsList();
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        function extractFileId(input) {
+            if (!input) return '';
+            const match = input.match(/[-\w]{25,}/);
+            return match ? match[0] : input;
+        }
+
+        function getDownloadLink(input) {
+            const fileId = extractFileId(input);
+            return `https://drive.google.com/uc?export=download&id=${fileId}`;
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function renderApps() {
+            const grid = document.getElementById('appsGrid');
+            grid.innerHTML = '';
+
+            if (apps.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: white; grid-column: 1/-1; font-size: 18px; padding: 40px; background: rgba(255,255,255,0.2); border-radius: 20px; backdrop-filter: blur(10px);">No apps available yet. Add some apps from Settings!</p>';
+                return;
+            }
+
+            apps.forEach((app, index) => {
+                const isImageUrl = isValidUrl(app.icon);
+                const iconContent = isImageUrl ? `<img src="${app.icon}" alt="${app.name} icon">` : app.icon;
+
+                const card = document.createElement('div');
+                card.className = 'app-card';
+                card.innerHTML = `
+                    <div class="app-header">
+                        <div class="app-icon">${iconContent}</div>
+                    </div>
+                    <div class="app-body">
+                        <div class="app-name">${app.name}</div>
+                        <div class="app-version">Version ${app.version}</div>
+                        <div class="app-description">${app.description}</div>
+                        <button class="download-btn" onclick="downloadApp('${app.driveId}')">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderAppsList() {
+            const appsList = document.getElementById('appsList');
+            
+            if (apps.length === 0) {
+                appsList.innerHTML = '<p style="color: #6e6e73; text-align: center; padding: 20px;">No apps added yet.</p>';
+                return;
+            }
+
+            appsList.innerHTML = apps.map((app, index) => `
+                <div style="padding: 15px; background: rgba(102, 126, 234, 0.05); border-radius: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong style="color: #667eea;">${app.name}</strong>
+                        <span style="color: #6e6e73; margin-left: 10px;">v${app.version}</span>
+                    </div>
+                    <button onclick="deleteApp(${index})" style="background: #ff3b30; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addApp() {
+            const name = document.getElementById('appName').value.trim();
+            const version = document.getElementById('appVersion').value.trim();
+            const description = document.getElementById('appDescription').value.trim();
+            const icon = document.getElementById('appIcon').value.trim();
+            const driveId = document.getElementById('appDriveId').value.trim();
+
+            if (!name || !version || !description || !icon || !driveId) {
+                alert('Please fill in all fields!');
+                return;
+            }
+
+            apps.push({
+                name,
+                version,
+                description,
+                icon,
+                driveId
+            });
+
+            // Clear inputs
+            document.getElementById('appName').value = '';
+            document.getElementById('appVersion').value = '';
+            document.getElementById('appDescription').value = '';
+            document.getElementById('appIcon').value = '';
+            document.getElementById('appDriveId').value = '';
+
+            renderApps();
+            renderAppsList();
+            alert('App added successfully!');
+        }
+
+        function deleteApp(index) {
+            if (confirm('Are you sure you want to delete this app?')) {
+                apps.splice(index, 1);
+                renderApps();
+                renderAppsList();
+            }
+        }
+
+        function downloadApp(driveId) {
+            const downloadUrl = getDownloadLink(driveId);
+            window.open(downloadUrl, '_blank');
+        }
+
+        function updateLogo() {
+            const logoUrl = document.getElementById('logoUrlInput').value.trim();
+            
+            if (!logoUrl) {
+                alert('Please enter a valid image URL!');
+                return;
+            }
+
+            if (!isValidUrl(logoUrl)) {
+                alert('Please enter a valid URL!');
+                return;
+            }
+
+            STORE_LOGO_URL = logoUrl;
+            loadProfileImage();
+            alert('Logo updated successfully!');
+        }
+
+        function loadProfileImage() {
+            const profileImage = document.getElementById('profileImage');
+
+            if (STORE_LOGO_URL && isValidUrl(STORE_LOGO_URL)) {
+                profileImage.innerHTML = `<img src="${STORE_LOGO_URL}" alt="Profile">`;
+            } else {
+                profileImage.innerHTML = `<i class="fas fa-mobile-alt"></i>`;
+            }
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderApps();
+            loadProfileImage();
+        });
+    </script>
+</body>
+</html>
